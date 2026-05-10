@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assests/css/style.css" />
+    <link rel="stylesheet" href="./assests/css/form.css" />
+    <link rel="stylesheet" href="./assests/css/congrats.css" />
+    <title>Interactive Card Details Form</title>
+  </head>
+  <body>
+    <main class="main_content">
+      <div class="card_content">
+        <section class="content_tarjets">
+          <div class="tarjet_front">
+            <div class="content_logo"></div>
+            <input
+              type="text"
+              class="content_numbers"
+              disabled
+              placeholder="0000 0000 0000 0000"
+              id="tarjetNumber"
+            />
+            <div class="content_data">
+              <span class="span_name" id="spanName">Jane Applesed</span>
+              <span class="span_date" id="spanDate">00/00</span>
+            </div>
+          </div>
+          <div class="tarjet_reverse">
+            <div class="content_cvv"><span class="span_cvc" id="spanCvc">000</span></div>
+          </div>
+        </section>
+        <section class="content_form">
+          <div class="info_user" id="userForm">
+            <form class="form_tarjet" action="#">
+              <div class="user_data">
+                <label>Cardholder Name</label>
+                <input
+                  type="text"
+                  class="input_data_form"
+                  id="userName"
+                  placeholder="e.g. Jane Applesed"
+                />
+              </div>
+              <div class="user_data active">
+                <label>Card Number</label>
+                <input
+                  type="text"
+                  id="numberCard"
+                  class="input_tarjet"
+                  placeholder="e.g. 1234 5678 9123 0000"
+                />
+                <span id="errorNumbersT" class="error">Wrong format, numbers only</span>
+              </div>
+              <div class="date_cvv">
+                <div class="date">
+                  <label>Exp. Date (MM/YY)</label>
+                  <div class="content_date">
+                    <input id="inputMonth" type="number" class="mes" placeholder="MM" />
+                    <input id="inputYear" type="number" class="year" placeholder="YY" />
+                  </div>
+                  <span id="errorMonthYear" class="error">Can't be blank</span>
+                </div>
+                <div class="data_cvv">
+                  <label>CVC</label>
+                  <input type="number" class="cvv" id="cvv" placeholder="e.g. 123" />
+                  <span id="errorCvv" class="error">Can't be blank</span>
+                </div>
+              </div>
+              <div class="content_button">
+                <button type="submit" class="button_confirm" id="buttonConfirm">Confirm</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="completed" class="content_completed">
+            <div class="congrats">
+              <div class="content_img"></div>
+              <h1 class="content_title">THANK YOU!</h1>
+              <p class="paragraph">We've added your card details</p>
+              <button id="buttonCompleted" type="button" class="button_continue">Continue</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="./assests/js/index.js"></script>
+  </body>
+</html>
