@@ -1,3 +1,5 @@
+import { limitNumbers } from './function.js';
+
 const numberTarjet = document.getElementById('tarjetNumber');
 const spanName = document.getElementById('spanName');
 const spanDate = document.getElementById('spanDate');
@@ -58,12 +60,17 @@ function quitarErrorCvv() {
 ///////////////////////////////////////////////////////
 
 function limitarCvv() {
-  limitNumbers(inputCvv, 3);
-  spanCvc.textContent = inputCvv.value;
+  const cvvNormalized = limitNumbers(inputCvv.value, 3);
+  inputCvv.value = cvvNormalized;
+  spanCvc.textContent = cvvNormalized;
 }
 
 function limitarYear() {
-  limitNumbers(inputYear, 2);
+  inputYear.value = limitNumbers(inputYear.value, 2);
+}
+
+function limitarMes() {
+  inputMonth.value = limitNumbers(inputMonth.value, 2);
 }
 
 function limitarTarjeta() {
@@ -71,23 +78,11 @@ function limitarTarjeta() {
 
   value = value.replace(/\D/g, '');
 
-  if (value.length > 16) {
-    value = value.slice(0, 16);
-  }
+  value = limitNumbers(value, 16);
 
   value = value.replace(/(\d{4})/g, '$1 ').trim();
   numberTarjet.value = value;
   numberCard.value = value;
-}
-
-function limitarMes() {
-  limitNumbers(inputMonth, 2);
-}
-
-function limitNumbers(input, cantidad) {
-  if (input.value.length > cantidad) {
-    input.value = input.value.slice(0, cantidad);
-  }
 }
 
 function agregarName() {

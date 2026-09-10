@@ -10,7 +10,8 @@
     "lint:js": "eslint \"public/assets/js/**/*.js\"",
     "lint:css": "stylelint \"public/assets/css/**/*.css\"",
     "lint:html": "html-validate \"public/**/*.html\"",
-    "format": "prettier --write \"public/**/*.{js,css,html}\""
+    "format": "prettier --write \"public/**/*.{js,css,html}\"",
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
@@ -19,10 +20,12 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.3.0",
     "html-validate": "^10.14.0",
+    "jsdom": "^26.1.0",
     "live-server": "^1.2.2",
     "prettier": "^3.8.3",
     "serve": "^14.2.6",
     "stylelint": "^17.9.1",
-    "stylelint-config-standard": "^40.0.0"
+    "stylelint-config-standard": "^40.0.0",
+    "vitest": "^2.1.9"
   }
 }
